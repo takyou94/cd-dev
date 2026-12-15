@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: backend-api
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: backend-api
+  template:
+    metadata:
+      name: '{{name}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/takyou94/cd-dev.git
+        targetRevision: HEAD
+        path: '{{name}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: default
