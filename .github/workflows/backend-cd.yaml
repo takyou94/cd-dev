@@ -158,7 +158,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
   # ─────────────────────────────────────────────
-  # 3. Matrix: update-projects
+  # 3. Matrix: update-projects (Sync 체크 해제 시에도 항상 실행)
   # ─────────────────────────────────────────────
   update-projects:
     name: "3. Matrix: update-projects (${{ matrix.app }})"
