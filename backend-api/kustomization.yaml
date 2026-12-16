@@ -10,4 +10,4 @@ resources:
 # [선택] 이미지 태그를 kustomization.yaml에서 중앙 관리할 경우 추가
 images:
   - name: ghcr.io/takyou94/backend-api
-    newTag: 34ea17791102f08a3011af4c83bb2ae2ad33263f
+    newTag: v1.0.1-34ea17791102f08a3011af4c83bb2ae2ad33263f
