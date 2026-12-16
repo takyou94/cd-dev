@@ -20,6 +20,6 @@ spec:
       destination:
         server: https://kubernetes.default.svc
         namespace: develop-frontend-ui
-      syncPlicy:
+      syncPolicy:
         syncOptions:
           - CreateNamespace=true
