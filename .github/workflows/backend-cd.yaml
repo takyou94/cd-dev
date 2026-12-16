@@ -6,6 +6,10 @@ on:
         description: 'backend-api 배포 브랜치'
         type: string
         default: main
+      sync:
+        description: 'Argo CD Sync 실행 (체크 해제 시 kustomization.yaml 태그만 변경)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -24,6 +28,7 @@ jobs:
   # ─────────────────────────────────────────────
   stage1-base:
     name: "1. Stage1 - Base + ApplicationSet"
+    if: ${{ inputs.sync }}
     runs-on: [self-hosted, docker-desktop]
     timeout-minutes: 10
     steps:
@@ -81,12 +86,13 @@ jobs:
   decode-projects:
     name: "2. Decode project + expand matrix"
     needs: stage1-base
+    if: ${{ !cancelled() && (needs.stage1-base.result == 'success' || needs.stage1-base.result == 'skipped') }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.decode.outputs.matrix }}
       rows: ${{ steps.decode.outputs.rows }}
     steps:
-      - name: 입력 해석과 검증
+      - name: 입력 해석과 이미지 태그 조회
         id: decode
         env:
           APP: ${{ env.TARGET_APP }}
@@ -110,25 +116,39 @@ jobs:
             exit 1
           fi
 
+          # GHCR에서 해당 커밋 SHA로 빌드된 최신 버전 태그(vX.Y.Z-SHA) 조회
+          TOKEN=$(curl -fsSL "https://ghcr.io/token?service=ghcr.io&scope=repository:${REPO}:pull" | jq -r '.token // empty' || true)
+          TAG=""
+          if [ -n "$TOKEN" ]; then
+            TAGS_JSON=$(curl -fsSL -H "Authorization: Bearer ${TOKEN}" "https://ghcr.io/v2/${REPO}/tags/list?n=1000" 2>/dev/null || true)
+            if [ -n "$TAGS_JSON" ]; then
+              TAG=$(echo "$TAGS_JSON" \
+                | jq -r '.tags[]? // empty' \
+                | grep -E "^v[0-9]+\.[0-9]+\.[0-9]+-${SHA}$" \
+                | sort -V \
+                | tail -n 1 || true)
+            fi
+          fi
+
           IMAGE="ghcr.io/${REPO}"
-          if ! docker manifest inspect "${IMAGE}:${SHA}" > /dev/null 2>&1; then
-            echo "::error::${IMAGE}:${SHA} 이미지를 찾을 수 없습니다. CI 실행 여부와 패키지 Public 설정을 확인하세요."
+          if [ -z "$TAG" ] || ! docker manifest inspect "${IMAGE}:${TAG}" > /dev/null 2>&1; then
+            echo "::error::${IMAGE}에서 커밋 '${SHA}'의 빌드 이미지를 찾을 수 없습니다. 해당 브랜치로 CI를 먼저 실행하세요."
             exit 1
           fi
 
           {
             echo "### ✅ Decode project"
             echo
-            echo "| 앱 | 브랜치 | 커밋 | 이미지 | 이미지 존재 |"
+            echo "| 앱 | 브랜치 | 이미지 태그 | 이미지 | 이미지 존재 |"
             echo "|---|---|---|---|---|"
-            echo "| ${APP} | \`${BRANCH}\` | \`${SHA:0:7}\` | \`${IMAGE}\` | ✅ |"
+            echo "| ${APP} | \`${BRANCH}\` | \`${TAG}\` | \`${IMAGE}\` | ✅ |"
           } >> "$GITHUB_STEP_SUMMARY"
 
           ITEMS=$(jq -nc \
             --arg app "$APP" --arg repo "$REPO" --arg branch "$BRANCH" \
-            --arg sha "$SHA" --arg image "$IMAGE" --arg ns "develop-${APP}" \
-            '[{app:$app, repo:$repo, branch:$branch, sha:$sha, image:$image, namespace:$ns}]')
-          ROWS="${APP}|${BRANCH}|${SHA}|${IMAGE}|develop-${APP}"$'\n'
+            --arg sha "$SHA" --arg tag "$TAG" --arg image "$IMAGE" --arg ns "develop-${APP}" \
+            '[{app:$app, repo:$repo, branch:$branch, sha:$sha, tag:$tag, image:$image, namespace:$ns}]')
+          ROWS="${APP}|${BRANCH}|${SHA}|${TAG}|${IMAGE}|develop-${APP}"$'\n'
 
           echo "matrix=$(jq -nc --argjson items "$ITEMS" '{include:$items}')" >> "$GITHUB_OUTPUT"
           {
@@ -159,7 +179,7 @@ jobs:
         env:
           APP: ${{ matrix.app }}
           IMAGE: ${{ matrix.image }}
-          SHA: ${{ matrix.sha }}
+          TAG: ${{ matrix.tag }}
           BRANCH: ${{ matrix.branch }}
           REF_NAME: ${{ github.ref_name }}
         run: |
@@ -171,7 +191,7 @@ jobs:
             exit 1
           fi
 
-          sed -i -E "s|^([[:space:]]*newTag:[[:space:]]*).*|\1${SHA}|" "$FILE"
+          sed -i -E "s|^([[:space:]]*newTag:[[:space:]]*).*|\1${TAG}|" "$FILE"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -180,7 +200,7 @@ jobs:
           if git diff --cached --quiet; then
             RESULT="변경 없음 (이미 같은 이미지)"
           else
-            git commit -m "Deploy ${APP} ${BRANCH} ${SHA}"
+            git commit -m "Deploy ${APP} ${BRANCH} ${TAG}"
             PUSHED=false
             for i in 1 2 3; do
               if git push; then PUSHED=true; break; fi
@@ -199,7 +219,7 @@ jobs:
             echo "| 항목 | 값 |"
             echo "|---|---|"
             echo "| 수정 파일 | \`${FILE}\` |"
-            echo "| 이미지 | \`${IMAGE}:${SHA}\` |"
+            echo "| 이미지 | \`${IMAGE}:${TAG}\` |"
             echo "| 소스 브랜치 | \`${BRANCH}\` |"
             echo "| 결과 | ${RESULT} |"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -210,6 +230,7 @@ jobs:
   argocd-sync-all:
     name: "4. Matrix: argocd-sync-all (${{ matrix.app }})"
     needs: [decode-projects, update-projects]
+    if: ${{ inputs.sync }}
     runs-on: [self-hosted, docker-desktop]
     timeout-minutes: 15
     strategy:
@@ -295,17 +316,19 @@ jobs:
   summary:
     name: "5. Summary"
     needs: [stage1-base, decode-projects, update-projects, argocd-sync-all]
-    if: always()
-    runs-on: [self-hosted, docker-desktop]
+    if: ${{ !cancelled() }}
+    runs-on: ${{ fromJSON(inputs.sync && '["self-hosted", "docker-desktop"]' || '"ubuntu-latest"') }}
     timeout-minutes: 5
     steps:
       - name: PATH 설정 (Homebrew)
+        if: ${{ inputs.sync }}
         run: |
           echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
           echo "/usr/local/bin" >> "$GITHUB_PATH"
 
       - name: 배포 요약
         env:
+          SYNC_ENABLED: ${{ inputs.sync }}
           ROWS: ${{ needs.decode-projects.outputs.rows }}
           R1: ${{ needs.stage1-base.result }}
           R2: ${{ needs.decode-projects.result }}
@@ -326,6 +349,12 @@ jobs:
             esac
           }
 
+          if [ "$SYNC_ENABLED" = "true" ]; then
+            SYNC_LABEL="✅ 실행"
+          else
+            SYNC_LABEL="⏭️ 건너뜀 (kustomization.yaml만 반영)"
+          fi
+
           {
             echo "## 🚀 Backend CD 배포 요약"
             echo
@@ -333,6 +362,7 @@ jobs:
             echo "|---|---|"
             echo "| 실행한 사람 | ${ACTOR} |"
             echo "| 실행 시각 (UTC) | $(date -u '+%Y-%m-%d %H:%M:%S') |"
+            echo "| Argo CD Sync 옵션 | ${SYNC_LABEL} |"
             echo "| 실행 링크 | [열기](${RUN_URL}) |"
             echo "| 배포 저장소 | [${REPO}](https://github.com/${REPO}/commits/${REF_NAME}) |"
             echo
@@ -352,23 +382,39 @@ jobs:
             exit 0
           fi
 
+          if [ "$SYNC_ENABLED" != "true" ]; then
+            {
+              echo
+              echo "### 반영된 이미지 태그 (Git 기준)"
+              echo
+              echo "| 앱 | 브랜치 | 반영된 이미지 태그 |"
+              echo "|---|---|---|"
+            } >> "$GITHUB_STEP_SUMMARY"
+
+            printf '%s' "$ROWS" | while IFS='|' read -r APP BRANCH SHA TAG IMAGE NS; do
+              [ -z "$APP" ] && continue
+              echo "| ${APP} | \`${BRANCH}\` | \`${IMAGE}:${TAG}\` |" >> "$GITHUB_STEP_SUMMARY"
+            done
+            exit 0
+          fi
+
           {
             echo
             echo "### 앱별 배포 상태 (현재 클러스터 기준)"
             echo
-            echo "| 앱 | 브랜치 | 커밋 | Sync | Health | Ready | 배포 이미지 | 기대 이미지와 일치 |"
+            echo "| 앱 | 브랜치 | 이미지 태그 | Sync | Health | Ready | 배포 이미지 | 기대 이미지와 일치 |"
             echo "|---|---|---|---|---|---|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          printf '%s' "$ROWS" | while IFS='|' read -r APP BRANCH SHA IMAGE NS; do
+          printf '%s' "$ROWS" | while IFS='|' read -r APP BRANCH SHA TAG IMAGE NS; do
             [ -z "$APP" ] && continue
-            EXPECT="${IMAGE}:${SHA}"
+            EXPECT="${IMAGE}:${TAG}"
             CUR=$(k -n "$NS" get deploy "$APP" -o jsonpath='{.spec.template.spec.containers[0].image}' 2>/dev/null || echo "-")
             SYNC=$(k -n argocd get application "$APP" -o jsonpath='{.status.sync.status}' 2>/dev/null || echo "-")
             HEALTH=$(k -n argocd get application "$APP" -o jsonpath='{.status.health.status}' 2>/dev/null || echo "-")
             READY=$(k -n "$NS" get deploy "$APP" -o jsonpath='{.status.readyReplicas}/{.spec.replicas}' 2>/dev/null || echo "-")
             if [ "$CUR" = "$EXPECT" ]; then MATCH="✅"; else MATCH="⚠️ 다름"; fi
-            echo "| ${APP} | \`${BRANCH}\` | \`${SHA:0:7}\` | ${SYNC} | ${HEALTH} | ${READY} | \`${CUR}\` | ${MATCH} |" >> "$GITHUB_STEP_SUMMARY"
+            echo "| ${APP} | \`${BRANCH}\` | \`${TAG}\` | ${SYNC} | ${HEALTH} | ${READY} | \`${CUR}\` | ${MATCH} |" >> "$GITHUB_STEP_SUMMARY"
           done
 
           {
@@ -376,7 +422,7 @@ jobs:
             echo "### 클러스터 리소스"
             echo
             echo '```'
-            printf '%s' "$ROWS" | while IFS='|' read -r APP BRANCH SHA IMAGE NS; do
+            printf '%s' "$ROWS" | while IFS='|' read -r APP BRANCH SHA TAG IMAGE NS; do
               [ -z "$APP" ] && continue
               k -n "$NS" get pods,svc 2>&1 || true
               echo
