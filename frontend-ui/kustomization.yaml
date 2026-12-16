@@ -10,4 +10,4 @@ resources:
 # [선택] 이미지 태그를 kustomization.yaml에서 중앙 관리할 경우 추가
 images:
   - name: ghcr.io/takyou94/frontend-ui
-    newTag: v1.0.1-2ceb88548a6f3dd1642b6df0ac21d7e21e87645c
+    newTag: v1.0.2-2ceb88548a6f3dd1642b6df0ac21d7e21e87645c
