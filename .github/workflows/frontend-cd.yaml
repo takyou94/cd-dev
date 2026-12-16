@@ -33,7 +33,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
-
       - name: PATH 설정 (Homebrew)
         run: |
           echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
@@ -163,6 +162,7 @@ jobs:
   update-projects:
     name: "3. Matrix: update-projects (${{ matrix.app }})"
     needs: decode-projects
+    if: ${{ !cancelled() && needs.decode-projects.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -230,7 +230,7 @@ jobs:
   argocd-sync-all:
     name: "4. Matrix: argocd-sync-all (${{ matrix.app }})"
     needs: [decode-projects, update-projects]
-    if: ${{ inputs.sync }}
+    if: ${{ !cancelled() && inputs.sync && needs.decode-projects.result == 'success' && needs.update-projects.result == 'success' }}
     runs-on: [self-hosted, docker-desktop]
     timeout-minutes: 15
     strategy:
@@ -317,7 +317,7 @@ jobs:
     name: "5. Summary"
     needs: [stage1-base, decode-projects, update-projects, argocd-sync-all]
     if: ${{ !cancelled() }}
-    runs-on: ${{ fromJSON(inputs.sync && '["self-hosted", "docker-desktop"]' || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(inputs.sync && '["self-hosted", "docker-desktop"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 5
     steps:
       - name: PATH 설정 (Homebrew)
@@ -383,6 +383,16 @@ jobs:
           fi
 
           if [ "$SYNC_ENABLED" != "true" ]; then
+            if [ "$R3" != "success" ]; then
+              {
+                echo
+                echo "### ⚠️ Git 태그 미반영"
+                echo
+                echo "\`3. Matrix: update-projects\` 결과가 **${R3}**이므로 \`kustomization.yaml\`이 수정되지 않았습니다."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+
             {
               echo
               echo "### 반영된 이미지 태그 (Git 기준)"
