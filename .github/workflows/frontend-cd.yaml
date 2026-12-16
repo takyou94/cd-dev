@@ -27,7 +27,7 @@ jobs:
     runs-on: [self-hosted, docker-desktop]
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: PATH 설정 (Homebrew)
         run: |
@@ -151,7 +151,7 @@ jobs:
       max-parallel: 1
       matrix: ${{ fromJSON(needs.decode-projects.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.ref_name }}
 
