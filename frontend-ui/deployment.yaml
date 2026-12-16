@@ -16,4 +16,4 @@ spec:
           image: ghcr.io/takyou94/frontend-ui:2ceb88548a6f3dd1642b6df0ac21d7e21e87645c
           env:
             - name: BACKEND_URL
-              value: http://backend-api:8090
+              value: http://backend-api.develop-backend-api:8090
