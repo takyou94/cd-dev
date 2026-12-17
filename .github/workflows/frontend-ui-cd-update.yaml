@@ -1,0 +1,96 @@
+name: Frontend UI CD Update
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: '배포할 이미지 태그'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  APP: frontend-ui
+
+jobs:
+  render:
+    name: "Render manifests"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out GitOps repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+          path: gitops
+
+      - name: Check template repository
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ github.repository_owner }}/devops-cd-template
+          path: template
+
+      - name: 템플릿 렌더링 (항상 덮어쓰기)
+        env:
+          VERSION: ${{ inputs.version }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          SRC="template/${APP}"
+          val() { grep -E "^$1=" "${SRC}/values.env" | cut -d= -f2; }
+
+          render() {  # $1: 상대 경로, $2: 필수 여부
+            TEMPLATE_FILE="${SRC}/$1"
+            TARGET_FILE="gitops/${APP}/$1"
+            if [ ! -f "$TEMPLATE_FILE" ]; then
+              if [ "$2" = "true" ]; then
+                echo "::error::필수 템플릿이 없습니다: $1"
+                exit 1
+              fi
+              echo "건너뜀 (선택 파일): $1"
+              return 0
+            fi
+            mkdir -p "$(dirname "$TARGET_FILE")"
+            sed -e "s|{{projectName}}|${APP}|g" \
+                -e "s|{{imageName}}|ghcr.io/${OWNER,,}/${APP}|g" \
+                -e "s|{{namespace}}|develop-${APP}|g" \
+                -e "s|{{version}}|${VERSION}|g" \
+                -e "s|newTag: latest|newTag: ${VERSION}|g" \
+                -e "s|{{replicas}}|$(val REPLICAS)|g" \
+                -e "s|{{cpuRequest}}|$(val CPU_REQUEST)|g" \
+                -e "s|{{cpuLimit}}|$(val CPU_LIMIT)|g" \
+                -e "s|{{memoryRequest}}|$(val MEMORY_REQUEST)|g" \
+                -e "s|{{memoryLimit}}|$(val MEMORY_LIMIT)|g" \
+                "$TEMPLATE_FILE" > "$TARGET_FILE"
+            if grep -q '{{' "$TARGET_FILE"; then
+              echo "::error::치환되지 않은 값이 있습니다: $1"
+              exit 1
+            fi
+          }
+
+          for DIR in base "$APP"; do
+            for FILE in deployment.yaml service.yaml kustomization.yaml; do
+              render "${DIR}/${FILE}" true
+            done
+            render "${DIR}/secret.yaml" false
+          done
+
+          kubectl kustomize "gitops/${APP}/${APP}" > /dev/null
+
+      - name: 커밋과 푸시
+        working-directory: gitops
+        env:
+          VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${APP}/base" "${APP}/${APP}"
+          if git diff --staged --quiet; then
+            echo "- ${APP}: 내용이 같아 커밋을 건너뜀" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Deploy ${APP} ${VERSION}"
+          git push || { git pull --rebase origin "$REF_NAME"; git push; }
+          echo "- ${APP}: \`${VERSION}\` 커밋, 푸시 완료" >> "$GITHUB_STEP_SUMMARY"
