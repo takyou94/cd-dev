@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e8336583-fd85-4354-908a-e18a61082125" name="Changes" comment="" />
+    <list default="true" id="e8336583-fd85-4354-908a-e18a61082125" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -19,6 +21,9 @@
     &quot;assignee&quot;: &quot;takyou94&quot;
   }
 }</component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="c2dabe48-edb1-4806-907d-420dfee6f5bd" />
+  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/takyou94/devops-cd-develop.git&quot;,
@@ -27,61 +32,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7749531333436268" />
-      <entry key="MS500" value="4.80799415384785" />
-      <entry key="S2" value="9.374175542197074" />
-      <entry key="S5" value="15.396310968682503" />
-      <entry key="S10" value="21.402999373850747" />
-      <entry key="S30" value="28.672509240233264" />
-      <entry key="S60" value="31.604606922434325" />
-      <entry key="M2" value="43.22954777970527" />
-      <entry key="M5" value="109.46748679723608" />
-      <entry key="M10" value="186.3581831663524" />
-      <entry key="M15" value="228.4373492786071" />
-      <entry key="M30" value="283.9069155006937" />
-      <entry key="H1" value="318.2141657225301" />
-      <entry key="H2" value="337.3616078165345" />
-      <entry key="H4" value="347.4861790733513" />
-      <entry key="D1" value="356.219930446896" />
-      <entry key="W1" value="357.74501454273377" />
+      <entry key="MS100" value="2.194226220116019" />
+      <entry key="MS500" value="5.07320005546495" />
+      <entry key="S2" value="11.289402929786668" />
+      <entry key="S5" value="18.049801090342783" />
+      <entry key="S10" value="26.168393736067735" />
+      <entry key="S30" value="45.89570667226373" />
+      <entry key="S60" value="64.07006605372436" />
+      <entry key="M2" value="99.91376718586099" />
+      <entry key="M5" value="198.43206641883376" />
+      <entry key="M10" value="310.25213718130703" />
+      <entry key="M15" value="376.77304369126153" />
+      <entry key="M30" value="470.52301886819976" />
+      <entry key="H1" value="531.8418169313438" />
+      <entry key="H2" value="567.1312637305182" />
+      <entry key="H4" value="586.0925398477649" />
+      <entry key="D1" value="602.6140695655034" />
+      <entry key="W1" value="605.5145987360326" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="5.4654540891141966E-183" />
-      <entry key="S5" value="1.244887812640598E-73" />
-      <entry key="S10" value="3.5757724837685773E-37" />
-      <entry key="S30" value="8.75053699030663E-13" />
-      <entry key="S60" value="1.2510246699648408E-6" />
-      <entry key="M2" value="0.0015574871959934302" />
-      <entry key="M5" value="0.11374375729758188" />
-      <entry key="M10" value="0.47665064785555683" />
-      <entry key="M15" value="0.7686845440658165" />
-      <entry key="M30" value="1.239818395957241" />
-      <entry key="H1" value="1.574658151687429" />
-      <entry key="H2" value="1.7746233974180108" />
-      <entry key="H4" value="1.883942376360056" />
-      <entry key="D1" value="1.9801717707937234" />
-      <entry key="W1" value="1.99715527838885" />
+      <entry key="S2" value="7.204783871351496E-244" />
+      <entry key="S5" value="5.535133475439297E-98" />
+      <entry key="S10" value="2.3843434853643204E-49" />
+      <entry key="S30" value="7.644827414428174E-17" />
+      <entry key="S60" value="1.1693172706899965E-8" />
+      <entry key="M2" value="1.505766844426569E-4" />
+      <entry key="M5" value="0.044674620117466236" />
+      <entry key="M10" value="0.29872174438036303" />
+      <entry key="M15" value="0.5629362920127173" />
+      <entry key="M30" value="1.0609957044894234" />
+      <entry key="H1" value="1.4566796751378668" />
+      <entry key="H2" value="1.7068489549343238" />
+      <entry key="H4" value="1.8476174644254677" />
+      <entry key="D1" value="1.9737566468854593" />
+      <entry key="W1" value="1.9962296860349051" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6803378403329048" />
-      <entry key="MS500" value="4.745744130784438" />
-      <entry key="S2" value="9.298565554620497" />
-      <entry key="S5" value="15.302405053557637" />
-      <entry key="S10" value="21.324403998303836" />
-      <entry key="S30" value="28.633739071284925" />
-      <entry key="S60" value="31.583060973825763" />
-      <entry key="M2" value="43.219388504778756" />
-      <entry key="M5" value="109.5749317443101" />
-      <entry key="M10" value="186.83018121315882" />
-      <entry key="M15" value="229.20222118508485" />
-      <entry key="M30" value="285.1442836664673" />
-      <entry key="H1" value="319.7874115446945" />
-      <entry key="H2" value="339.13546994196844" />
-      <entry key="H4" value="349.3697258521595" />
-      <entry key="D1" value="358.200034098571" />
-      <entry key="W1" value="359.7421600348158" />
+      <entry key="MS100" value="2.0641952018299268" />
+      <entry key="MS500" value="5.0215809054270695" />
+      <entry key="S2" value="11.25457800367276" />
+      <entry key="S5" value="18.003374317725356" />
+      <entry key="S10" value="26.12182869934558" />
+      <entry key="S30" value="45.864283835498725" />
+      <entry key="S60" value="64.04934781925715" />
+      <entry key="M2" value="99.89990247461466" />
+      <entry key="M5" value="198.46760485869345" />
+      <entry key="M10" value="310.5441675047152" />
+      <entry key="M15" value="377.33054830228474" />
+      <entry key="M30" value="471.58052941133263" />
+      <entry key="H1" value="533.2964772561226" />
+      <entry key="H2" value="568.837019195075" />
+      <entry key="H4" value="587.9395874511323" />
+      <entry key="D1" value="604.5877278235073" />
+      <entry key="W1" value="607.5108142801954" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -112,13 +117,65 @@
     &quot;project.structure.last.edited&quot;: &quot;프로젝트&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/backend-api" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="devops-cd-develop" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="devops-cd-develop" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <module name="devops-cd-develop" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Tox" factoryName="Tox">
+      <module name="devops-cd-develop" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <method v="2" />
+    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -139,5 +196,16 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
