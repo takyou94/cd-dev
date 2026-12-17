@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: develop-frontend-ui
+resources:
+  - ../base
+patches:
+  - path: deployment.yaml
+  - path: service.yaml
+images:
+  - name: ghcr.io/takyou94/frontend-ui
+    newTag: v1.0.3-2ceb88548a6f3dd1642b6df0ac21d7e21e87645c
