@@ -8,4 +8,4 @@ patches:
   - path: service.yaml
 images:
   - name: ghcr.io/takyou94/backend-api
-    newTag: v1.0.3-2ceb88548a6f3dd1642b6df0ac21d7e21e87645c
+    newTag: v1.0.4-34ea17791102f08a3011af4c83bb2ae2ad33263f
