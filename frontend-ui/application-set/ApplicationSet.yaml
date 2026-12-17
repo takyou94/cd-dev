@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: frontend-ui
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: frontend-ui
+            ns: develop-frontend-ui
+  template:
+    metadata:
+      name: '{{name}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/takyou94/devops-cd-develop.git
+        targetRevision: HEAD
+        path: '{{name}}/{{name}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ns}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
