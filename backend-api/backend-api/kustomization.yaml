@@ -6,6 +6,7 @@ resources:
 patches:
   - path: deployment.yaml
   - path: service.yaml
+  - path: configmap.yaml
 images:
   - name: ghcr.io/takyou94/backend-api
     newTag: v1.0.4-34ea17791102f08a3011af4c83bb2ae2ad33263f
