@@ -9,4 +9,4 @@ patches:
   - path: configmap.yaml
 images:
   - name: ghcr.io/takyou94/frontend-ui
-    newTag: v1.0.3-2ceb88548a6f3dd1642b6df0ac21d7e21e87645c
+    newTag: v1.0.5-3f16bdf7978bada5995ab00e3d7127c22fe92a29
