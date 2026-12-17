@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend-api
-  namespace: develop-backend-api
 spec:
   selector:
     matchLabels:
@@ -14,4 +13,6 @@ spec:
     spec:
       containers:
         - name: backend-api
-          image: ghcr.io/takyou94/backend-api:34ea17791102f08a3011af4c83bb2ae2ad33263f
+          image: ghcr.io/takyou94/backend-api
+          ports:
+            - containerPort: 8080

@@ -8,18 +8,19 @@ spec:
     - list:
         elements:
           - name: backend-api
+            ns: develop-backend-api
   template:
     metadata:
       name: '{{name}}'
     spec:
       project: default
       source:
-        repoURL: https://github.com/takyou94/cd-dev.git
+        repoURL: https://github.com/takyou94/devops-cd-develop.git
         targetRevision: HEAD
-        path: '{{name}}'
+        path: '{{name}}/{{name}}'
       destination:
         server: https://kubernetes.default.svc
-        namespace: develop-backend-api
+        namespace: '{{ns}}'
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
