@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-ui-config
+data:
+  APP_ENV: "develop"
+  BACKEND_URL: "http://backend-api.develop-backend-api:8090"

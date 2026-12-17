@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e8336583-fd85-4354-908a-e18a61082125" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;takyou94&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/takyou94/devops-cd-develop.git&quot;,
+    &quot;accountId&quot;: &quot;c2dabe48-edb1-4806-907d-420dfee6f5bd&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.7749531333436268" />
+      <entry key="MS500" value="4.80799415384785" />
+      <entry key="S2" value="9.374175542197074" />
+      <entry key="S5" value="15.396310968682503" />
+      <entry key="S10" value="21.402999373850747" />
+      <entry key="S30" value="28.672509240233264" />
+      <entry key="S60" value="31.604606922434325" />
+      <entry key="M2" value="43.22954777970527" />
+      <entry key="M5" value="109.46748679723608" />
+      <entry key="M10" value="186.3581831663524" />
+      <entry key="M15" value="228.4373492786071" />
+      <entry key="M30" value="283.9069155006937" />
+      <entry key="H1" value="318.2141657225301" />
+      <entry key="H2" value="337.3616078165345" />
+      <entry key="H4" value="347.4861790733513" />
+      <entry key="D1" value="356.219930446896" />
+      <entry key="W1" value="357.74501454273377" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="5.4654540891141966E-183" />
+      <entry key="S5" value="1.244887812640598E-73" />
+      <entry key="S10" value="3.5757724837685773E-37" />
+      <entry key="S30" value="8.75053699030663E-13" />
+      <entry key="S60" value="1.2510246699648408E-6" />
+      <entry key="M2" value="0.0015574871959934302" />
+      <entry key="M5" value="0.11374375729758188" />
+      <entry key="M10" value="0.47665064785555683" />
+      <entry key="M15" value="0.7686845440658165" />
+      <entry key="M30" value="1.239818395957241" />
+      <entry key="H1" value="1.574658151687429" />
+      <entry key="H2" value="1.7746233974180108" />
+      <entry key="H4" value="1.883942376360056" />
+      <entry key="D1" value="1.9801717707937234" />
+      <entry key="W1" value="1.99715527838885" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.6803378403329048" />
+      <entry key="MS500" value="4.745744130784438" />
+      <entry key="S2" value="9.298565554620497" />
+      <entry key="S5" value="15.302405053557637" />
+      <entry key="S10" value="21.324403998303836" />
+      <entry key="S30" value="28.633739071284925" />
+      <entry key="S60" value="31.583060973825763" />
+      <entry key="M2" value="43.219388504778756" />
+      <entry key="M5" value="109.5749317443101" />
+      <entry key="M10" value="186.83018121315882" />
+      <entry key="M15" value="229.20222118508485" />
+      <entry key="M30" value="285.1442836664673" />
+      <entry key="H1" value="319.7874115446945" />
+      <entry key="H2" value="339.13546994196844" />
+      <entry key="H4" value="349.3697258521595" />
+      <entry key="D1" value="358.200034098571" />
+      <entry key="W1" value="359.7421600348158" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NbEezCxrle2ZBmK8RCi3fRMl1r" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/backend-api&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;프로젝트&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/backend-api" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e8336583-fd85-4354-908a-e18a61082125" name="Changes" comment="" />
+      <created>1797507465667</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797507465667</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
