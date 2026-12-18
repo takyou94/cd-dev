@@ -1,4 +1,4 @@
-# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/backend-api/application/kustomization.yaml
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/backend-api/application/kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -24,4 +24,4 @@ patches:
       allowNameChange: true
 images:
   - name: ghcr.io/takyou94/backend-api
-    newTag: "latest"
+    newTag: "v1.0.8-e8996d6bc68dd41da45240c53098c5d7d7382ca6"
