@@ -1,4 +1,4 @@
-# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/frontend-ui/base/kustomization.yaml
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/frontend-ui/base/kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
