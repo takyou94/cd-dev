@@ -24,4 +24,4 @@ patches:
       allowNameChange: true
 images:
   - name: ghcr.io/takyou94/frontend-ui
-    newTag: "v1.0.9-b614d3d5bf1446e02e2a3f9fbf03bd15b838eb68"
+    newTag: "v1.0.10-364ac47fa3c01338db86762ccb50bab4d03ff8cb"
