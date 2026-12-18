@@ -1,0 +1,85 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/frontend-ui/application/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-ui-develop-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-ui-develop
+  template:
+    metadata:
+      labels:
+        app: frontend-ui-develop
+        color: develop
+    spec:
+      # --- 향후 Workload Identity / ServiceAccount 연동 시 해제 ---
+      # serviceAccountName: frontend-ui-develop-sa
+      containers:
+        - name: frontend-ui-develop
+          image: ghcr.io/takyou94/frontend-ui
+          ports:
+            - containerPort: 3000
+              name: http
+          resources:
+            requests:
+              memory: "256Mi"
+              # cpu: "100m"
+            limits:
+              memory: "512Mi"
+              # cpu: "300m"
+          securityContext:
+            allowPrivilegeEscalation: false
+          envFrom:
+            - configMapRef:
+                name: frontend-ui-develop-configmap
+            # --- 향후 Secret / Key Vault 연동 시 해제 ---
+            # - secretRef:
+            #     name: frontend-ui-develop-secret
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
+            # - name: kv-csi-volume
+            #   mountPath: /mnt/secrets-store
+            #   readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+              scheme: HTTP
+            initialDelaySeconds: 30
+            timeoutSeconds: 10
+            periodSeconds: 30
+            successThreshold: 1
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+              scheme: HTTP
+            initialDelaySeconds: 30
+            timeoutSeconds: 10
+            periodSeconds: 30
+            successThreshold: 1
+            failureThreshold: 5
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        # --- 향후 Azure Key Vault CSI 연동 시 해제 ---
+        # - name: kv-csi-volume
+        #   csi:
+        #     driver: secrets-store.csi.k8s.io
+        #     readOnly: true
+        #     volumeAttributes:
+        #       secretProviderClass: frontend-ui-develop-spc
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 50%

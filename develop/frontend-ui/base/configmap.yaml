@@ -1,0 +1,8 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/frontend-ui/base/configmap.yaml
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: base-configmap-change
+  namespace: frontend-ui-develop
+data:
+  TZ: "Asia/Seoul"

@@ -1,0 +1,16 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/argocd/argocd-rbac-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-rbac-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  # --- 모든 GitHub 로그인 사용자에게 읽기 권한을 주지 않으려면 '' 로 변경 ---
+  policy.default: role:readonly
+  # policy.default: ''
+  scopes: '[groups, email]'
+  policy.csv: |
+    g, takyou94@gmail.com, role:admin

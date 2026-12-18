@@ -1,3 +1,4 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/.github/workflows/backend-api-cd-update.yaml
 name: Backend API CD Update
 on:
   workflow_call:
@@ -6,17 +7,35 @@ on:
         description: '배포할 이미지 태그'
         type: string
         required: true
+    outputs:
+      commit_sha:
+        description: 'GitOps 반영 커밋 SHA'
+        value: ${{ jobs.render.outputs.commit_sha }}
 
 permissions:
   contents: write
 
 env:
   APP: backend-api
+  PROJECT_NAME: backend-api
+  NAMESPACE: backend-api-develop
+  ACR_HOST: ghcr.io
+  IMAGE_REPOSITORY: takyou94/backend-api
+  REPLICAS: "1"
+  MEMORY_REQUEST: "512Mi"
+  MEMORY_LIMIT: "1Gi"
+  CPU_REQUEST: "100m"
+  CPU_LIMIT: "500m"
+  # --- 향후 연동 시 템플릿 주석 해제와 함께 실제 값으로 변경 ---
+  BASE_PACKAGE: "com.example.sample"
+  HOST_ALIAS_IP: "10.0.0.10"
 
 jobs:
   render:
     name: "Render manifests"
     runs-on: ubuntu-latest
+    outputs:
+      commit_sha: ${{ steps.push.outputs.commit_sha }}
     steps:
       - name: Check out GitOps repository
         uses: actions/checkout@v6
@@ -33,15 +52,13 @@ jobs:
       - name: 템플릿 렌더링 (항상 덮어쓰기)
         env:
           VERSION: ${{ inputs.version }}
-          OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
-          SRC="template/${APP}"
-          val() { grep -E "^$1=" "${SRC}/values.env" | cut -d= -f2; }
+          SRC="template/develop/${APP}"
 
           render() {  # $1: 상대 경로, $2: 필수 여부
-            TEMPLATE_FILE="${SRC}/$1"
-            TARGET_FILE="gitops/${APP}/$1"
+            local TEMPLATE_FILE="${SRC}/$1"
+            local TARGET_FILE="gitops/develop/${APP}/$1"
             if [ ! -f "$TEMPLATE_FILE" ]; then
               if [ "$2" = "true" ]; then
                 echo "::error::필수 템플릿이 없습니다: $1"
@@ -51,33 +68,39 @@ jobs:
               return 0
             fi
             mkdir -p "$(dirname "$TARGET_FILE")"
-            sed -e "s|{{projectName}}|${APP}|g" \
-                -e "s|{{imageName}}|ghcr.io/${OWNER,,}/${APP}|g" \
-                -e "s|{{namespace}}|develop-${APP}|g" \
+            sed -e "s|{{projectName}}|${PROJECT_NAME}|g" \
+                -e "s|{{namespace}}|${NAMESPACE}|g" \
+                -e "s|{{acrHost}}|${ACR_HOST}|g" \
+                -e "s|{{imageRepository}}|${IMAGE_REPOSITORY}|g" \
                 -e "s|{{version}}|${VERSION}|g" \
-                -e "s|newTag: latest|newTag: ${VERSION}|g" \
-                -e "s|{{replicas}}|$(val REPLICAS)|g" \
-                -e "s|{{cpuRequest}}|$(val CPU_REQUEST)|g" \
-                -e "s|{{cpuLimit}}|$(val CPU_LIMIT)|g" \
-                -e "s|{{memoryRequest}}|$(val MEMORY_REQUEST)|g" \
-                -e "s|{{memoryLimit}}|$(val MEMORY_LIMIT)|g" \
+                -e "s|{{replicas}}|${REPLICAS}|g" \
+                -e "s|{{memoryRequest}}|${MEMORY_REQUEST}|g" \
+                -e "s|{{memoryLimit}}|${MEMORY_LIMIT}|g" \
+                -e "s|{{cpuRequest}}|${CPU_REQUEST}|g" \
+                -e "s|{{cpuLimit}}|${CPU_LIMIT}|g" \
+                -e "s|{{basePackage}}|${BASE_PACKAGE}|g" \
+                -e "s|{{hostAliasIp}}|${HOST_ALIAS_IP}|g" \
                 "$TEMPLATE_FILE" > "$TARGET_FILE"
-            if grep -q '{{' "$TARGET_FILE"; then
+
+            # 주석 줄과 Argo CD GoTemplate({{ .xxx }})을 제외한 미치환 플레이스홀더 검증
+            if grep -vE '^[[:space:]]*#' "$TARGET_FILE" | grep -Eq '\{\{[a-zA-Z0-9_]+\}\}'; then
               echo "::error::치환되지 않은 값이 있습니다: $1"
+              grep -nE '\{\{[a-zA-Z0-9_]+\}\}' "$TARGET_FILE" || true
               exit 1
             fi
           }
 
-          for DIR in base "$APP"; do
-            for FILE in deployment.yaml service.yaml kustomization.yaml; do
+          for DIR in base application; do
+            for FILE in configmap.yaml deployment.yaml service.yaml kustomization.yaml; do
               render "${DIR}/${FILE}" true
             done
             render "${DIR}/secret.yaml" false
           done
 
-          kubectl kustomize "gitops/${APP}/${APP}" > /dev/null
+          kubectl kustomize "gitops/develop/${APP}/application" > /dev/null
 
       - name: 커밋과 푸시
+        id: push
         working-directory: gitops
         env:
           VERSION: ${{ inputs.version }}
@@ -86,11 +109,15 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${APP}/base" "${APP}/${APP}"
+          git add "develop/${APP}/base" "develop/${APP}/application"
           if git diff --staged --quiet; then
-            echo "- ${APP}: 내용이 같아 커밋을 건너뜀" >> "$GITHUB_STEP_SUMMARY"
+            COMMIT_SHA=$(git rev-parse HEAD)
+            echo "commit_sha=${COMMIT_SHA}" >> "$GITHUB_OUTPUT"
+            echo "- ${APP}: 내용이 같아 커밋을 건너뜀 (\`${COMMIT_SHA:0:7}\`)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git commit -m "Deploy ${APP} ${VERSION}"
           git push || { git pull --rebase origin "$REF_NAME"; git push; }
-          echo "- ${APP}: \`${VERSION}\` 커밋, 푸시 완료" >> "$GITHUB_STEP_SUMMARY"
+          COMMIT_SHA=$(git rev-parse HEAD)
+          echo "commit_sha=${COMMIT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "- ${APP}: \`${VERSION}\` 커밋, 푸시 완료 (\`${COMMIT_SHA:0:7}\`)" >> "$GITHUB_STEP_SUMMARY"

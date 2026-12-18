@@ -1,3 +1,4 @@
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/argocd/argocd-configmap.yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -16,3 +17,6 @@ data:
         config:
           clientID: Ov23liI4NOcQEbi0ecOV
           clientSecret: $dex.github.clientSecret
+          # --- 향후 특정 GitHub 조직만 로그인 허용 시 해제 ---
+          # orgs:
+          #   - name: your-org

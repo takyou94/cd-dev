@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: backend-api-config
-data:
-  APP_ENV: "develop"
-  JAVA_OPTS: "-XX:MaxRAMPercentage=75"
