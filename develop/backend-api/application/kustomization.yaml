@@ -24,4 +24,4 @@ patches:
       allowNameChange: true
 images:
   - name: ghcr.io/takyou94/backend-api
-    newTag: "v1.0.8-e8996d6bc68dd41da45240c53098c5d7d7382ca6"
+    newTag: "v1.0.9-e8996d6bc68dd41da45240c53098c5d7d7382ca6"
