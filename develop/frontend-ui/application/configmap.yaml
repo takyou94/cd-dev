@@ -1,4 +1,4 @@
-# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-develop/develop/frontend-ui/application/configmap.yaml
+# 경로 : /Users/bigongja/Documents/MyArea/github/githubAction/devops-cd-template/develop/frontend-ui/application/configmap.yaml
 kind: ConfigMap
 apiVersion: v1
 metadata:
